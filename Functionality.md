@@ -1,18 +1,23 @@
-# Users
+# User
 
-User must create an account to gain access to other app functions
+`User` must create an account to gain access to other app functions
 
-User has name (login), password, email (for future functionality) and internal id  
+`User` has `Name` (login), `Password`, `Email` (for future emailing functionality) and internal `id`  
 Password can be reset  
 
-When logged in, user can change name, password and email
+When logged in, user can change `Name`, `Password` and `Email`
 
 User can delete account if needed
 
-# Sheets
+# `Sheet`
 
-Sheet is container for components
+`Sheet` is container for `Component`
 
-Sheets can be managed from sheet selection menu
+Via sheet management menu `Sheet` can be:
+- created
+- deleted
+- renamed
+- imported (json)
+- exported (pdf/json)
 
 # Components
