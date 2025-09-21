@@ -1,4 +1,5 @@
-# User
+# Models
+## User
 
 `User` must create an account to gain access to other app functions
 
@@ -9,15 +10,79 @@ When logged in, user can change `Name`, `Password` and `Email`
 
 User can delete account if needed
 
-# `Sheet`
+## `Sheet`
 
 `Sheet` is container for `Component`
 
-Via sheet management menu `Sheet` can be:
-- created
-- deleted
-- renamed
-- imported (json)
-- exported (pdf/json)
+`Sheet` has `Name`, `Description` and `Template` flag that can be changed by `User`
 
-# Components
+Via sheet management menu `Sheet` can be:
+- created - as empty `Sheet` or from template
+- deleted - first into bin, then after some time (around 30 days) - permanently
+- renamed - self explanatory
+- described - description edit
+- imported - from correctly formatted json file, or from text (pasted string, like in Grafana)
+- exported - as pdf/json files
+- cloned - creates duplicate of existing sheet with different name
+- saved as template
+
+Besides aforementioned operations sheet management menu should allow filtering sheet collection by:
+- name (fuzzy string search)
+- change date (newest, oldest)
+- template flag (true, false, any)
+
+`Template` flag allows `Sheet` to be filtered and to appear as selectable template when new `Sheet` is created with `from template` option in which case new sheet will be cloned from it
+
+## Component
+
+`Component` is a building block from which `Sheet` contents are assembled in the sheet redactor
+
+General properties of a `Component` are:
+- `Name` - string display name
+- `Description` - self explanatory
+- `Template` flag - works similar to `Sheet` (components can be cloned and templated)
+- `Var` - variable formula
+- `VarType` - variable type
+- `VarValue` - variable value
+
+`Component` can be:
+- created - as empty from base ones or from template
+- edited (changes of name, description, variable and variable value)
+- resized
+- moved
+- cloned
+- templated - works similar to `Sheet`
+- deleted
+- collapsed/uncollapsed (in collapsed name only name is visible, while description shows as tooltip on mouse hover)
+
+There are several basic component types that can be combined together via container component to create more complex structures:
+- number (integer[]/float[]) - can be defined as simple number, or number+step in which case it works as a counter
+- flag (boolean[])
+- text (string[])
+- media (audio[]/image[]/gif[])
+- container - special type of component that can contain other components as well as other container components (recursion should be possible)
+- list (string[]) of text items
+
+Each type of component will be described later in greater detail
+
+Important note: number of values that each basic component contains is specified by user and can be changed later
+
+### Component variables
+
+Each component (except for container and media) contains specific type of value (int/float/boolean/string) that can be referenced via variable name in other components
+
+## Base components
+
+### Number
+
+### Flag
+
+### Text
+
+### Media
+
+### Container
+
+### List
+
+# UI/UX
