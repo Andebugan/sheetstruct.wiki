@@ -13,6 +13,6 @@ User can delete account if needed
 
 Sheet is container for components
 
-Sheets can be managed from specific menu
+Sheets can be managed from sheet selection menu
 
 # Components
