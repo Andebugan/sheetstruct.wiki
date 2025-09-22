@@ -41,7 +41,7 @@ General properties of a `Component` are:
 - `Name` - string display name
 - `Description` - self explanatory
 - `Template` flag - works similar to `Sheet` (components can be cloned and templated)
-- `Var` - variable formula
+- `VarName` - variable name
 - `VarType` - variable type
 - `VarValue` - variable value
 
@@ -71,6 +71,18 @@ Important note: number of values that each basic component contains is specified
 
 Each component (except for container and media) contains specific type of value (int/float/boolean/string) that can be referenced via variable name in other components
 
+Components can use variables of other components inside one `Sheet` to generate their values via formulas
+
+Variable can be referenced via `$VarName`, `$VarName[index]` (variable is multivalue, and number of values is greater that 1)
+
+Variable can be used in variable values of other components or in text, recursive references are not allowed
+
+If used in text after editing is finished variable names will be replaces with respective variable values
+
+Allowed variable operations for formulas:
+- number operations (+,-,/,*,^,div,mod)
+- if/else if/else
+
 ## Base components
 
 ### Number
@@ -84,5 +96,3 @@ Each component (except for container and media) contains specific type of value 
 ### Container
 
 ### List
-
-# UI/UX
