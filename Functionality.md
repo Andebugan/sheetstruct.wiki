@@ -61,7 +61,6 @@ There are several basic component types that can be combined together via contai
 - text (string[])
 - media (audio[]/image[]/gif[])
 - container - special type of component that can contain other components as well as other container components (recursion should be possible)
-- list (string[]) of text items
 
 Each type of component will be described later in greater detail
 
@@ -77,22 +76,12 @@ Variable can be referenced via `$VarName`, `$VarName[index]` (variable is multiv
 
 Variable can be used in variable values of other components or in text, recursive references are not allowed
 
-If used in text after editing is finished variable names will be replaces with respective variable values
+If used in text after editing is finished variable names will be replaced with respective variable values
 
-Allowed variable operations for formulas:
-- number operations (+,-,/,*,^,div,mod)
-- if/else if/else
+In order to avoid creation of homebrew language formulas can use be executed as JavaScript function that receives limited information about existing variables (in form of a dictionary VarName:VarValue), runs in secure context (worker, prohibit system calls, etc.) and returns information in form of changed dictionary
 
-## Base components
-
-### Number
-
-### Flag
-
-### Text
-
-### Media
-
-### Container
-
-### List
+- number component - contains one or multiple float/int values; increase and decrease buttons become available if step is defined as non-zero number
+- flag component - contains one or multiple boolean 
+- text component - contains text, rendered as markdown
+- media component - contains images/audio/gif
+- container - contains other components, works as mini sheet, can contain other containers
