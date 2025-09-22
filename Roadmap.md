@@ -1,3 +1,7 @@
+App stack:
+- React (TypeScript)
+- Go
+
 # Basic app functionality (MVP)
 
 - [ ] sheet component
