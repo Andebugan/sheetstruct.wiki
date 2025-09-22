@@ -86,4 +86,8 @@ In order to avoid creation of homebrew language formulas can use be executed as 
 - media component - contains images/audio/gif
 - container - contains other components, works as mini sheet, can contain other containers
 
+# Architecture
+
+# Deployment
+
 # UI/UX
