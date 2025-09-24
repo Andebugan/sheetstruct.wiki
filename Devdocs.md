@@ -4,7 +4,7 @@
 `User` must create an account to gain access to other app functions
 
 `User` has `Name` (login), `Password`, `Email` (for future emailing functionality) and internal `id`  
-Password can be reset  
+Password can be reset without logging in
 
 When logged in, user can change `Name`, `Password` and `Email`
 
