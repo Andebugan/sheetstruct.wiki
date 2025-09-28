@@ -1,3 +1,3 @@
 
-- [Dev documentation](./Devdocs.md)
+- [Documentation](./Devdocs.md)
 - [Development roadmap](./Roadmap.md)
