@@ -46,6 +46,7 @@ General properties of a `Component` are:
 - `VarValue` - variable value
 
 `Component` can be:
+- selected/deselected, with multiselection support
 - created - as empty from base ones or from template
 - edited (changes of name, description, variable and variable value)
 - resized
@@ -84,6 +85,7 @@ In order to avoid creation of homebrew language formulas can use be executed as 
 - flag component - contains one or multiple boolean 
 - text component - contains text, rendered as markdown
 - media component - contains images/audio/gif
+- action component - executes variable on press like a button in order to perform some action on other components
 - container - contains other components, works as mini sheet, can contain other containers
 
 # Architecture
