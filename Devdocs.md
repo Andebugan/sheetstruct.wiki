@@ -145,5 +145,5 @@ Should contain:
 
 All components should be derived from general component that has menus which should allow users to use basic component actions (resize, edit, move, clone, etc)
 
-![](./images/component.drawio.png)
+![](./images/components.drawio.png)
 
