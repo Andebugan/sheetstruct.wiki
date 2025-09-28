@@ -17,14 +17,14 @@ User can delete account if needed
 `Sheet` has `Name`, `Description` and `Template` flag that can be changed by `User`
 
 Via sheet management menu `Sheet` can be:
-- created - as empty `Sheet` or from template
+- created - new empty `Sheet`
 - deleted - first into bin, then after some time (around 30 days) - permanently
 - renamed - self explanatory
 - described - description edit
 - imported - from correctly formatted json file, or from text (pasted string, like in Grafana)
 - exported - as pdf/json files
-- cloned - creates duplicate of existing sheet with different name
-- saved as template
+- cloned - creates duplicate of existing sheet/template with different name
+- changed to/from template
 
 Besides aforementioned operations sheet management menu should allow filtering sheet collection by:
 - name (fuzzy string search)
@@ -105,8 +105,43 @@ For MVP:
 
 ## Landing page
 
+Should contain:
+- app name/version
+- sign in/sign up menus
+
+"reset password" menu is planned, but will be implemented later (due to it requiring working mail server integration)
+
+![](./images/landing-page.drawio.png)
+
+## Settings page
+
+Should contain:
+- user account settings/management:
+    - account deletion button
+    - login/password rename menu
+
+![](./images/user-management.drawio.png)
+
 ## Sheet management page
+
+Should contain:
+- sheet action menu (create/delete/edit/etc)
+- sheet search/filtering menu
+
+![](./images/sheet-management.drawio.png)
 
 ## Sheet building page
 
+Should contain:
+- component action menu (create/create from template/etc)
+- component window
+- limited sheet actions (rename/clone/export/save as template)
+
+![](./images/sheet-building.drawio.png)
+
 ## Components
+
+All components should be derived from general component that has menus which should allow users to use basic component actions (resize, edit, move, clone, etc)
+
+![](./images/components.drawio.png)
+
