@@ -113,7 +113,7 @@ Should contain:
 
 "reset password" menu is planned, but will be implemented later (due to it requiring working mail server integration)
 
-![](./images/landing-page.drawio.png)
+![](./images/login.drawio.png)
 
 ## Settings page
 
@@ -122,7 +122,7 @@ Should contain:
     - account deletion button
     - login/password rename menu
 
-![](./images/user-management.drawio.png)
+![](./images/settings.drawio.png)
 
 ## Sheet management page
 
@@ -130,7 +130,7 @@ Should contain:
 - sheet action menu (create/delete/edit/etc)
 - sheet search/filtering menu
 
-![](./images/sheet-management.drawio.png)
+![](./images/sheet-manage.drawio.png)
 
 ## Sheet building page
 
@@ -139,11 +139,11 @@ Should contain:
 - component window
 - limited sheet actions (rename/clone/export/save as template)
 
-![](./images/sheet-building.drawio.png)
+![](./images/sheet-build.drawio.png)
 
 ## Components
 
 All components should be derived from general component that has menus which should allow users to use basic component actions (resize, edit, move, clone, etc)
 
-![](./images/components.drawio.png)
+![](./images/component.drawio.png)
 
