@@ -88,6 +88,25 @@ In order to avoid creation of homebrew language formulas can use be executed as 
 
 # Architecture
 
+Proposed app architecture contains at least to components:
+- frontend service - SPA responsible for UI/UX
+- backend services - collection of several microservices (instead of monolith for practice and future scaleability) that provide:
+  - user account actions
+  - sheet management actions
+  - component actions (for specific sheet)
+
 # Deployment
 
+For MVP:
+1. simple docker container for selfhosting (database included)
+2. docker-compose for multicontainer deployment
+
 # UI/UX
+
+## Landing page
+
+## Sheet management page
+
+## Sheet building page
+
+## Components
