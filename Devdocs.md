@@ -3,18 +3,31 @@
 
 `User` must create an account to gain access to other app functions
 
-`User` has `Name` (login), `Password`, `Email` (for future emailing functionality) and internal `id`  
-Password can be reset without logging in
+`User` model:
+- `id`: `GUID` - internal unique id
+- `Name`: `string`
+- `Password`: `secure string`
+- `Email`: `string`
 
 When logged in, user can change `Name`, `Password` and `Email`
 
+Password can be reset without logging in
+
 User can delete account if needed
 
-## `Sheet`
+## Sheet
 
 `Sheet` is container for `Component`
 
 `Sheet` has `Name`, `Description` and `Template` flag that can be changed by `User`
+
+`Sheet` model:
+- `id`: `GUID` - internal unique id
+- `uid`: `GUID` - creator user id
+- `Name`: `string`
+- `Description`: `string`
+- `Template`: `boolean`
+- `LastWriteTime`: `datetime` - last time this sheet was edited (for sorting)
 
 Via sheet management menu `Sheet` can be:
 - created - new empty `Sheet`
@@ -37,13 +50,17 @@ Besides aforementioned operations sheet management menu should allow filtering s
 
 `Component` is a building block from which `Sheet` contents are assembled in the sheet redactor
 
-General properties of a `Component` are:
-- `Name` - string display name
-- `Description` - self explanatory
-- `Template` flag - works similar to `Sheet` (components can be cloned and templated)
-- `VarName` - variable name
-- `VarType` - variable type
-- `VarValue` - variable value
+`Component`:
+- `id`: `GUID` - unique component id
+- `uid`: `GUID` - unique creator user id
+- `sid`: `GUID` - unique sheet id, if component is tied to specific sheet
+- `Name`: `string` - component name
+- `Description`: `string` - component description
+- `Template`: `boolean` - template flag
+- `VarName`: `string` - name/formula of component variable
+- `VarType`: `enum` - type of the component varible
+- `VarValue`: `byte[]` - byte array, containing variable value, it should be decoded in correspondance to variable type
+- `Style`: `string` - string, containing encoded style **parameters** (sheet position, component size, etc)
 
 `Component` can be:
 - selected/deselected, with multiselection support
@@ -97,6 +114,429 @@ Proposed app architecture contains at least to components:
   - sheet management actions
   - component actions (for specific sheet)
 
+# API
+
+- API designed to be compliant with standard REST
+- auth and access to protec resources via JWT tokens
+- first API must be based on v1 root (`api/v1/...`)
+
+API handle template:
+
+---
+
+`/url` **METHOD** - description
+
+**request headers**:
+
+**responce headers**:
+
+**parameters**: None
+
+**request body**:
+```JSON
+```
+
+**responce body**:
+```JSON
+```
+
+**status codes**:
+- `200 OK`
+- `400 Bad Request`
+- `401 Unauthorized`
+- `403 Forbidden`
+- `404 Not Found`
+- `500 Internal Server Error`
+- `501 Not Implemented`
+
+---
+
+## User
+
+`/user` `GET` - get's current user info
+
+**request headers**:
+- `Authorization: Bearer JWT`
+
+**responce body**:
+```JSON
+{
+    "id": "GUID",
+    "Name": "string",
+    "Email": "string"
+}
+```
+
+**status codes**:
+- `200 OK` - successfully found user info
+- `401 Unauthorized` - authentication did not pass
+- `500 Internal Server Error` - server exception
+
+---
+
+`/user` `DELETE` - deletes current user
+
+**request headers**:
+- `Authorization: Bearer JWT`
+
+**status codes**:
+- `200 OK` - successfully deleted user
+- `401 Unauthorized` - authentication did not pass
+- `404 Not Found` - user was not found
+- `500 Internal Server Error` - server exception
+
+---
+
+`/user` `PATCH` - changes user data
+
+**request headers**:
+- `Authorization: Bearer JWT`
+
+**request body**:
+```JSON
+{
+    "Name": "string",
+    "Email": "string"
+    "Password": "string"
+}
+```
+
+**status codes**:
+- `200 OK` - successfully updated user
+- `401 Unauthorized` - authentication did not pass
+- `404 Not Found` - user was not found
+- `500 Internal Server Error` - server exception
+
+---
+
+`/user` `POST` - creates new user
+
+**request body**:
+```JSON
+{
+    "Name": "string",
+    "Email": "string"
+    "Password": "string"
+}
+```
+
+**status codes**:
+- `201 Created` - successfully created new user
+- `409 Conflict` - user with specified Name/Email already exists
+- `500 Internal Server Error` - server exception
+
+---
+
+`/user/auth` `POST` - authentication, uses POST to securely pass login and password
+
+**request body**:
+```JSON
+{
+    "Name": "string",
+    "Email": "string"
+    "Password": "string"
+}
+```
+
+**responce headers**:
+- `Authorization: Bearer JWT`
+
+**status codes**:
+- `200 OK` - authentication successfull
+- `401 Unauthorized` - authentication did not pass
+- `404 Not Found` - user was not found
+- `500 Internal Server Error` - server exception
+
+---
+
+`/user/reset` `POST` - resets password
+
+**request body**:
+```JSON
+{
+    "Name": "string",
+    "Email": "string"
+}
+```
+
+**status codes**:
+- `200 OK` - reset letter was sent successfully, if user exists
+- `500 Internal Server Error` - server exception
+
+`404 Not Found` status code is not recommended to prevent user exposure
+
+## Sheet
+
+`/sheets` `GET` - returns filtered collection of sheets that are avaliable to current user, filter **parameters** are passed as url params
+
+**request headers**:
+- `Authorization: Bearer JWT`
+
+**parameters**:
+- `template` `boolean`:
+    - `true` - show only templates in results
+    - `false` - hide templates from results
+    - `null` - show templates in results
+- `newest` `boolean`:
+    - `true` - sorts by last write time descending
+    - `false` - sorts by last write time ascending
+    - `null` - default sort (by name)
+
+**responce body**:
+```JSON
+{
+    "sheets": [
+        {
+            "id": "GUID",
+            "uid": "GUID",
+            "Name": "string",
+            "Description": "string",
+            "Template": "boolean"
+        },
+    ]
+}
+```
+
+**status codes**:
+- `200 OK` - successfully returned sheet collection
+- `400 Bad Request` - malfromed parameter string
+- `401 Unauthorized` - authentication did not pass
+- `500 Internal Server Error` - server exception
+
+---
+
+`/sheet` `POST` - create new sheet
+
+**request headers**:
+- `Authorization: Bearer JWT`
+
+**request body**:
+```JSON
+{
+    "Name": "string",
+    "Description": "string",
+    "Template": "boolean"
+}
+```
+
+**status codes**:
+- `201 Created` - successfully created new sheet
+- `400 Bad Request` - malfromed request body
+- `401 Unauthorized` - authentication did not pass
+- `500 Internal Server Error` - server exception
+
+---
+
+`/sheet/{sid}/clone` `PUT` - create clone from another sheet
+
+**request headers**:
+- `Authorization: Bearer JWT`
+
+**status codes**:
+- `201 OK` - successfully created sheet clone
+- `400 Bad Request` - malfromed request body
+- `401 Unauthorized` - authentication did not pass
+- `404 Not Found` - unable to find original sheet info
+- `500 Internal Server Error` - server exception
+
+---
+
+`/sheet/{sid}` `GET` - get sheet data
+
+**request headers**:
+- `Authorization: Bearer JWT`
+
+**responce body**:
+```JSON
+{
+    "id": "GUID",
+    "uid": "GUID",
+    "Name": "string",
+    "Description": "string",
+    "Template": "boolean"
+}
+```
+
+**status codes**:
+- `200 OK` - successfully found sheet information
+- `400 Bad Request` - malfromed request body
+- `401 Unauthorized` - authentication did not pass
+- `404 Not Found` - unable to find sheet info
+- `500 Internal Server Error` - server exception
+
+---
+
+`/sheet/{sid}` `DELETE` - delete sheet
+
+**request headers**:
+- `Authorization: Bearer JWT`
+
+**status codes**:
+- `200 OK` - successfully deleted sheet
+- `401 Unauthorized` - authentication did not pass
+- `404 Not Found` - unable to find sheet info
+- `500 Internal Server Error` - server exception
+
+---
+
+`/sheet/{sid}` `PATCH` - update sheet
+
+**responce body**:
+```JSON
+{
+    "uid": "GUID",
+    "Name": "string",
+    "Description": "string",
+    "Template": "boolean"
+}
+```
+
+**status codes**:
+- `200 OK` - successfully updated sheet information
+- `400 Bad Request` - malfromed request body
+- `401 Unauthorized` - authentication did not pass
+- `404 Not Found` - unable to find sheet info
+- `500 Internal Server Error` - server exception
+
+## Component
+
+`/sheet/{sid}/component` `POST` - create new component
+
+**request headers**:
+- `Authorization: Bearer JWT`
+
+**request body**:
+```JSON
+{
+    "Name": "string",
+    "Description": "string",
+    "Template": "boolean",
+    "VarName": "string",
+    "VarType: "enum",
+    "VarValue": "byte[]",
+    "Style": "string"
+}
+```
+
+**status codes**:
+- `201 Created` - successfully created new component
+- `400 Bad Request` - malfromed request body
+- `401 Unauthorized` - authentication did not pass
+- `500 Internal Server Error` - server exception
+
+---
+
+`/sheet/{sid}/component/{cid}/clone` `PUT` - create new component from existing template
+
+**request headers**:
+- `Authorization: Bearer JWT`
+
+**status codes**:
+- `201 Created` - successfully created component clone
+- `400 Bad Request` - malfromed request body
+- `401 Unauthorized` - authentication did not pass
+- `404 Not Found` - unable to find original component info
+- `500 Internal Server Error` - server exception
+
+---
+
+`/sheet/{sid}/components` `GET` - get all components inside specific sheet
+
+**request headers**:
+- `Authorization: Bearer JWT`
+
+**request body**:
+```JSON
+{
+    "components": [
+        "id": "GUID",
+        "sid": "GUID",
+        "Name": "string",
+        "Description": "string",
+        "Template": "boolean",
+        "VarName": "string",
+        "VarType: "enum",
+        "VarValue": "byte[]",
+        "Style": "string"
+    ]
+}
+```
+
+**status codes**:
+- `200 OK` - successfully returned component info
+- `400 Bad Request` - malfromed request body
+- `401 Unauthorized` - authentication did not pass
+- `404 Not Found` - unable to find parent sheet
+- `500 Internal Server Error` - server exception
+
+---
+
+`/sheet/{sid}/component/{cid}` `GET` - get specific component
+
+**request headers**:
+- `Authorization: Bearer JWT`
+
+**request body**:
+```JSON
+{
+    "id": "GUID",
+    "sid": "GUID",
+    "Name": "string",
+    "Description": "string",
+    "Template": "boolean",
+    "VarName": "string",
+    "VarType: "enum",
+    "VarValue": "byte[]",
+    "Style": "string"
+}
+```
+
+**status codes**:
+- `200 OK` - successfully returned component info
+- `400 Bad Request` - malfromed request body
+- `401 Unauthorized` - authentication did not pass
+- `404 Not Found` - unable to find parent sheet/component
+- `500 Internal Server Error` - server exception
+
+---
+
+`/sheet/{sid}/component/{cid}` `DELETE` - delete specific component
+
+**request headers**:
+- `Authorization: Bearer JWT`
+
+**status codes**:
+- `200 OK` - successfully returned component info
+- `400 Bad Request` - malfromed request body
+- `401 Unauthorized` - authentication did not pass
+- `404 Not Found` - unable to find parent sheet/component
+- `500 Internal Server Error` - server exception
+
+---
+
+`/sheet/{sid}/component/{cid}` `PATCH` - update specific component
+
+**request body**:
+```JSON
+{
+    "sid": "GUID",
+    "Name": "string",
+    "Description": "string",
+    "Template": "boolean",
+    "VarName": "string",
+    "VarType: "enum",
+    "VarValue": "byte[]",
+    "Style": "string"
+}
+```
+
+**status codes**:
+- `200 OK` - successfully updated component info
+- `400 Bad Request` - malfromed request body
+- `401 Unauthorized` - authentication did not pass
+- `404 Not Found` - unable to find parent sheet/component
+- `500 Internal Server Error` - server exception
+
 # Deployment
 
 For MVP:
@@ -146,4 +586,3 @@ Should contain:
 All components should be derived from general component that has menus which should allow users to use basic component actions (resize, edit, move, clone, etc)
 
 ![](./images/component.drawio.png)
-
