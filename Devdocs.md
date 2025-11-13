@@ -412,7 +412,7 @@ API handle template:
     "Description": "string",
     "Template": "boolean",
     "VarName": "string",
-    "VarType: "enum",
+    "VarType": "enum",
     "VarValue": "byte[]",
     "Style": "string"
 }
@@ -455,7 +455,7 @@ API handle template:
         "Description": "string",
         "Template": "boolean",
         "VarName": "string",
-        "VarType: "enum",
+        "VarType": "enum",
         "VarValue": "byte[]",
         "Style": "string"
     ]
@@ -485,7 +485,7 @@ API handle template:
     "Description": "string",
     "Template": "boolean",
     "VarName": "string",
-    "VarType: "enum",
+    "VarType": "enum",
     "VarValue": "byte[]",
     "Style": "string"
 }
@@ -524,7 +524,7 @@ API handle template:
     "Description": "string",
     "Template": "boolean",
     "VarName": "string",
-    "VarType: "enum",
+    "VarType": "enum",
     "VarValue": "byte[]",
     "Style": "string"
 }
