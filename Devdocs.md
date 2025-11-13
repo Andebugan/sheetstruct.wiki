@@ -152,6 +152,15 @@ API handle template:
 
 ---
 
+## Util
+
+`/health` **GET** - health check handle
+
+**parameters**: None
+
+**status codes**:
+- `200 OK`
+
 ## User
 
 `/user` `GET` - get's current user info
