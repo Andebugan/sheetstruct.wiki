@@ -28,6 +28,7 @@ User can delete account if needed
 - `Description`: `string`
 - `Template`: `boolean`
 - `LastWriteTime`: `datetime` - last time this sheet was edited (for sorting)
+- `Components`: `Component[]` - list of com
 
 Via sheet management menu `Sheet` can be:
 - created - new empty `Sheet`
@@ -150,6 +151,15 @@ API handle template:
 - `501 Not Implemented`
 
 ---
+
+## Util
+
+`/health` **GET** - health check handle
+
+**parameters**: None
+
+**status codes**:
+- `200 OK`
 
 ## User
 
