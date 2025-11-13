@@ -28,6 +28,7 @@ User can delete account if needed
 - `Description`: `string`
 - `Template`: `boolean`
 - `LastWriteTime`: `datetime` - last time this sheet was edited (for sorting)
+- `Components`: `Component[]` - list of com
 
 Via sheet management menu `Sheet` can be:
 - created - new empty `Sheet`
