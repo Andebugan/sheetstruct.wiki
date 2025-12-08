@@ -121,6 +121,8 @@ Proposed app architecture contains at least to components:
 - auth and access to protec resources via JWT tokens
 - first API must be based on v1 root (`api/v1/...`)
 
+User Id is not used in paths and queries to prevent it's exposure, instead identification must be derived from internaly generated JWT Token, that get's passed with request
+
 API handle template:
 
 ---
@@ -225,7 +227,7 @@ API handle template:
 ```JSON
 {
     "Name": "string",
-    "Email": "string"
+    "Email": "string",
     "Password": "string"
 }
 ```
@@ -256,24 +258,6 @@ API handle template:
 - `401 Unauthorized` - authentication did not pass
 - `404 Not Found` - user was not found
 - `500 Internal Server Error` - server exception
-
----
-
-`/user/reset` `POST` - resets password
-
-**request body**:
-```JSON
-{
-    "Name": "string",
-    "Email": "string"
-}
-```
-
-**status codes**:
-- `200 OK` - reset letter was sent successfully, if user exists
-- `500 Internal Server Error` - server exception
-
-`404 Not Found` status code is not recommended to prevent user exposure
 
 ## Sheet
 
